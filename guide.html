@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Next Chapter Starter Guide | Dr. Audra Verrier</title>
+  <meta name="description" content="Your free Next Chapter Starter Guide: five chapters to clarity for purpose-driven women in the messy middle.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3f2635">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..600,0..100&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    body { background: var(--paper-2); }
+    .toolbar { position: sticky; top: 0; z-index: 10; background: var(--ink); color: #f4e9e1; }
+    .toolbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding-top: 8px; padding-bottom: 8px; }
+    .toolbar p { margin: 0; font-size: .9rem; }
+    .page {
+      background: var(--white); max-width: 820px; margin: 32px auto; padding: clamp(28px, 6vw, 72px);
+      border-radius: 6px; box-shadow: var(--shadow);
+    }
+    .cover {
+      background: linear-gradient(165deg, var(--plum-2), var(--plum) 70%); color: #fbeee4;
+      min-height: min(1060px, 92vh); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cover h1 { color: #fff7f0; font-size: clamp(2.6rem, 7vw, 4.6rem); }
+    .cover h1 em { color: #f0b38f; }
+    .cover .eyebrow { color: #f0b38f; }
+    .page.cover p { color: #e6d6cc; font-size: 1.15rem; max-width: 520px; }
+    .ch-num { font-family: var(--font-display); font-style: italic; color: var(--clay); font-size: 1.1rem; margin-bottom: 6px; display: block; }
+    .page h2 { font-size: clamp(2rem, 4.5vw, 2.7rem); }
+    .page h3 { margin-top: 1.6em; }
+    .page p, .page li { color: var(--ink-soft); }
+    .prompt { margin: 18px 0 26px; }
+    .prompt label { display: block; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .lines { min-height: 84px; width: 100%; border: 0; border-bottom: 1px solid var(--paper-3);
+      background: repeating-linear-gradient(180deg, transparent 0 27px, var(--paper-3) 27px 28px);
+      font: 1rem/28px var(--font-body); color: var(--ink); resize: vertical; padding: 0 2px; }
+    .lines:focus { outline: none; background-color: #fffaf3; }
+    .lines--short { min-height: 56px; }
+    table.selfcheck { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .97rem; }
+    table.selfcheck th, table.selfcheck td { border-bottom: 1px solid var(--line); padding: 12px 8px; text-align: left; vertical-align: top; color: var(--ink-soft); }
+    table.selfcheck th { font-weight: 600; color: var(--ink); font-size: .85rem; letter-spacing: .04em; }
+    table.selfcheck td:not(:first-child), table.selfcheck th:not(:first-child) { text-align: center; width: 70px; }
+    table.selfcheck input { accent-color: var(--clay); width: 18px; height: 18px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    .note { background: var(--clay-tint); border-radius: 14px; padding: 20px 24px; margin: 24px 0; color: var(--ink); }
+    .note p { margin: 0; color: var(--ink); }
+    .story-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 12px; }
+    .story-row .label { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-mute); font-weight: 600; }
+    @media (max-width: 640px) {
+      .two-col, .story-row { grid-template-columns: 1fr; } .page { margin: 16px; }
+      table.selfcheck { font-size: .9rem; }
+      table.selfcheck th, table.selfcheck td { padding: 10px 4px; }
+      table.selfcheck td:not(:first-child), table.selfcheck th:not(:first-child) { width: 46px; }
+    }
+    @media print {
+      @page { size: letter; margin: 0.6in; }
+      body { background: #fff; }
+      .toolbar, .no-print { display: none !important; }
+      .page { box-shadow: none; margin: 0; max-width: none; padding: 0; break-after: page; border-radius: 0; }
+      .cover { padding: 0.6in; min-height: 9.6in; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .note { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .lines { resize: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="wrap">
+      <p>Type right into the prompts, or print it and write by hand.</p>
+      <button class="btn btn--sm" type="button" onclick="window.print()">Save as PDF / Print</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- COVER -->
+    <section class="page cover">
+      <div>
+        <p class="eyebrow">A free guide from Dr. Audra Verrier</p>
+        <h1>The Next Chapter <em>Starter Guide</em></h1>
+        <p>Five chapters to clarity for purpose-driven women in the messy middle of a career and life pivot.</p>
+      </div>
+      <div>
+        <p style="font-family:var(--font-display);font-style:italic;font-size:1.4rem;color:#fbeee4">“It doesn't have to look any certain way. This is <em style="color:#f0b38f">your</em> next chapter.”</p>
+        <p style="font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin:0">Dr. Audra Verrier · Career &amp; Life Design Architect · @audraverrier</p>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="page">
+      <span class="ch-num">Before we begin</span>
+      <h2>A letter to you</h2>
+      <p>Dear friend,</p>
+      <p>If you're holding this guide, I'm guessing you've felt it: the quiet tug that says <em>there's more for me</em>. Maybe you've built a career you're proud of. Maybe you've cared for everyone around you, children, parents, teams, communities, and somewhere along the way your own dreams slipped to the bottom of the list.</p>
+      <p>I call this place <strong>the messy middle</strong>. It isn't a sign that you're lost. It's a sign that you're growing. The life you built for an earlier version of yourself simply doesn't fit who you're becoming.</p>
+      <p>This guide is a starting point. Five short chapters, each with a few prompts. There are no right answers here, only <em>your</em> answers. Take your time. Do one chapter a day if that feels better. Write messily. Be kind to yourself.</p>
+      <p>Your next chapter is going to be a work of art. Let's start crafting.</p>
+      <p class="signature">Yours in solidarity,<br>Dr. Audra</p>
+      <div class="note"><p><strong>How to use this guide:</strong> type straight into the lined boxes on screen, then click “Save as PDF” to keep your answers, or print it and write by hand. Set aside 30–45 minutes, or one chapter a day.</p></div>
+    </section>
+
+    <!-- CHAPTER I -->
+    <section class="page">
+      <span class="ch-num">Chapter I</span>
+      <h2>Name where you are</h2>
+      <p>Transitions don't always announce themselves. Sometimes they're a big moment: a layoff, a move, an empty nest, a health wake-up call. More often they're a slow drift, a growing sense that something has to shift. Naming where you are is the first act of leadership in your own life.</p>
+      <h3>The transition self-check</h3>
+      <p>Tick whatever feels true <em>right now</em>.</p>
+      <table class="selfcheck">
+        <thead><tr><th>Statement</th><th>True</th><th>Sort of</th></tr></thead>
+        <tbody>
+          <tr><td>I feel restless or under-used in my current work.</td><td><input type="checkbox" aria-label="True"></td><td><input type="checkbox" aria-label="Sort of"></td></tr>
+          <tr><td>A major life change has happened, or is coming (kids, caregiving, health, relationship, relocation).</td><td><input type="checkbox" aria-label="True"></td><td><input type="checkbox" aria-label="Sort of"></td></tr>
+          <tr><td>I daydream about a different kind of work, but haven't said it out loud.</td><td><input type="checkbox" aria-label="True"></td><td><input type="checkbox" aria-label="Sort of"></td></tr>
+          <tr><td>I'm successful on paper, but it doesn't feel like <em>me</em> anymore.</td><td><input type="checkbox" aria-label="True"></td><td><input type="checkbox" aria-label="Sort of"></td></tr>
+          <tr><td>My energy goes to everyone else first, and there's little left for me.</td><td><input type="checkbox" aria-label="True"></td><td><input type="checkbox" aria-label="Sort of"></td></tr>
+          <tr><td>I sense a bigger calling, a way I'm meant to contribute that I'm not yet living.</td><td><input type="checkbox" aria-label="True"></td><td><input type="checkbox" aria-label="Sort of"></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><p><strong>Reading your results:</strong> If you ticked three or more, you're likely <strong>in</strong> a transition. One or two often means you're <strong>anticipating</strong> one. Either way, you're right on time, and you don't have to figure it out alone.</p></div>
+      <div class="prompt"><label for="g1a">In one sentence, where am I right now?</label><textarea id="g1a" class="lines"></textarea></div>
+      <div class="prompt"><label for="g1b">What is asking to change, and what is asking to stay?</label><textarea id="g1b" class="lines"></textarea></div>
+    </section>
+
+    <!-- CHAPTER II -->
+    <section class="page">
+      <span class="ch-num">Chapter II</span>
+      <h2>Rewrite the inner stories</h2>
+      <p>Most of what keeps us stuck isn't a lack of options. It's the stories we've absorbed about who we're allowed to be. <em>“It's too late.” “I should be grateful.” “Who am I to want more?” “Everyone needs me to stay the same.”</em></p>
+      <p>These stories once kept you safe. They don't have to keep you small. In this chapter, you'll catch a few and offer them a truer, kinder version.</p>
+      <h3>Story → Truth</h3>
+      <p>Write down three stories you hear in your head about change. Then write what's <em>also</em> true.</p>
+      <div class="story-row"><div><span class="label">The story</span><textarea class="lines lines--short" aria-label="Story 1"></textarea></div><div><span class="label">What's also true</span><textarea class="lines lines--short" aria-label="Truth 1"></textarea></div></div>
+      <div class="story-row"><div><span class="label">The story</span><textarea class="lines lines--short" aria-label="Story 2"></textarea></div><div><span class="label">What's also true</span><textarea class="lines lines--short" aria-label="Truth 2"></textarea></div></div>
+      <div class="story-row"><div><span class="label">The story</span><textarea class="lines lines--short" aria-label="Story 3"></textarea></div><div><span class="label">What's also true</span><textarea class="lines lines--short" aria-label="Truth 3"></textarea></div></div>
+      <div class="note"><p><strong>Example:</strong> <em>“It's too late to start over.”</em> → <em>“I'm not starting over. I'm starting from experience. Everything I've done comes with me.”</em></p></div>
+      <div class="prompt"><label for="g2a">Where in my life have I been making myself smaller for others?</label><textarea id="g2a" class="lines"></textarea></div>
+    </section>
+
+    <!-- CHAPTER III -->
+    <section class="page">
+      <span class="ch-num">Chapter III</span>
+      <h2>Audit your roles &amp; energy</h2>
+      <p>You carry many roles: professional, leader, parent, partner, daughter, friend, caregiver, community member. A next chapter that ignores any of them won't last. One that honors all of them, including <em>you</em>, can.</p>
+      <h3>Your role map</h3>
+      <p>List your main roles. For each, note what <strong>fuels</strong> you and what <strong>drains</strong> you.</p>
+      <div class="two-col">
+        <div class="prompt"><label for="g3a">Role:</label><textarea id="g3a" class="lines lines--short"></textarea></div>
+        <div class="prompt"><label for="g3b">Fuels me / drains me:</label><textarea id="g3b" class="lines lines--short"></textarea></div>
+        <div class="prompt"><label for="g3c">Role:</label><textarea id="g3c" class="lines lines--short"></textarea></div>
+        <div class="prompt"><label for="g3d">Fuels me / drains me:</label><textarea id="g3d" class="lines lines--short"></textarea></div>
+        <div class="prompt"><label for="g3e">Role:</label><textarea id="g3e" class="lines lines--short"></textarea></div>
+        <div class="prompt"><label for="g3f">Fuels me / drains me:</label><textarea id="g3f" class="lines lines--short"></textarea></div>
+      </div>
+      <div class="prompt"><label for="g3g">When do I lose track of time in the best way? What am I doing?</label><textarea id="g3g" class="lines"></textarea></div>
+      <div class="prompt"><label for="g3h">What do people consistently come to me for?</label><textarea id="g3h" class="lines"></textarea></div>
+      <div class="prompt"><label for="g3i">One thing I'm ready to put down, delegate or say no to:</label><textarea id="g3i" class="lines lines--short"></textarea></div>
+    </section>
+
+    <!-- CHAPTER IV -->
+    <section class="page">
+      <span class="ch-num">Chapter IV</span>
+      <h2>Envision your everyday</h2>
+      <p>Big visions are inspiring, but we live our lives one ordinary day at a time. Picture yourself a year or two from now, living the next chapter you truly want. Don't edit for “realistic” yet. Just notice.</p>
+      <div class="prompt"><label for="g4a">When I wake up in the morning…</label><textarea id="g4a" class="lines"></textarea></div>
+      <div class="prompt"><label for="g4b">Every day I…</label><textarea id="g4b" class="lines"></textarea></div>
+      <div class="prompt"><label for="g4c">Every week or month I…</label><textarea id="g4c" class="lines"></textarea></div>
+      <div class="prompt"><label for="g4d">Life feels…</label><textarea id="g4d" class="lines lines--short"></textarea></div>
+      <div class="prompt"><label for="g4e">My work is…</label><textarea id="g4e" class="lines lines--short"></textarea></div>
+      <div class="prompt"><label for="g4f">If I could refine my life and design my next chapter around my highest and best work and impact in the world, I would be…</label><textarea id="g4f" class="lines"></textarea></div>
+    </section>
+
+    <!-- CHAPTER V -->
+    <section class="page">
+      <span class="ch-num">Chapter V</span>
+      <h2>Take one grounded step</h2>
+      <p>Clarity grows through action, not just thought. You don't need the whole plan, just the next right step and the support to take it. Let's turn what you've discovered into a gentle 30-day micro-plan.</p>
+      <div class="prompt"><label for="g5a">Looking back at Chapters I–IV, the theme that stands out most is…</label><textarea id="g5a" class="lines"></textarea></div>
+      <h3>My 30-day micro-plan</h3>
+      <div class="prompt"><label for="g5b">One conversation I'll have (with someone doing work I'm curious about):</label><textarea id="g5b" class="lines lines--short"></textarea></div>
+      <div class="prompt"><label for="g5c">One small experiment I'll try (a class, a project, a volunteer shift, a post):</label><textarea id="g5c" class="lines lines--short"></textarea></div>
+      <div class="prompt"><label for="g5d">One boundary I'll set to protect time for my next chapter:</label><textarea id="g5d" class="lines lines--short"></textarea></div>
+      <div class="prompt"><label for="g5e">Who will support me and hold me accountable?</label><textarea id="g5e" class="lines lines--short"></textarea></div>
+      <div class="note"><p><strong>Remember:</strong> momentum loves company. The women who move fastest aren't the ones with the most certainty. They're the ones with a circle cheering them on.</p></div>
+    </section>
+
+    <!-- NEXT STEP -->
+    <section class="page cover" style="min-height:auto">
+      <div>
+        <p class="eyebrow">Your next step</p>
+        <h2 style="color:#fff7f0">Ready to craft your next chapter <em style="color:#f0b38f">together?</em></h2>
+        <p>The guide is a beautiful start. <strong style="color:#fff7f0">Crafting Your Next Chapter</strong> is where it becomes a plan. It's a supportive membership and coaching cohort with live calls on Google Meet, guided content in your portal and inbox, and a community of purpose-driven women who get it.</p>
+        <p>Start with one month, or choose the 3-month package with two private coaching sessions and a LinkedIn audit.</p>
+        <p style="margin-top:28px"><a class="btn btn--light" href="join.html">Explore Crafting Your Next Chapter
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+      <p style="font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin:32px 0 0">audraverrier.com · hello@audraverrier.com · @audraverrier</p>
+    </section>
+  </main>
+</body>
+</html>
