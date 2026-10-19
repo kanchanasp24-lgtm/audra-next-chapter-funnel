@@ -114,14 +114,12 @@
           <h2 id="see-title">Women in the messy middle, <em>crafting together</em></h2>
           <p class="lead">Founders, educators, healthcare and nonprofit leaders, coaches, corporate professionals. Many of us are parents, caregivers, or both. All of us are ready to be fully ourselves.</p>
         </div>
-        <!-- REPLACE the gradient placeholders with real photos of the community / cohort calls / workspace:
-             <figure><img src="assets/img/community-1.jpg" alt="Members on a cohort call" loading="lazy"></figure> -->
-        <div class="gallery reveal" aria-label="The Crafting Your Next Chapter community">
-          <figure><div class="ph ph--1">Live cohort calls on Google Meet</div></figure>
-          <figure><div class="ph ph--2">Reflection &amp; planning</div></figure>
-          <figure><div class="ph ph--3">Community on WhatsApp</div></figure>
-          <figure><div class="ph ph--4">Private coaching</div></figure>
-          <figure><div class="ph ph--5">Your next chapter</div></figure>
+        <div class="gallery reveal" aria-label="Inside Crafting Your Next Chapter">
+          <figure><img src="assets/img/dr-audra-verrier-coaching.jpg" alt="Dr. Audra Verrier smiling, seated in a teal velvet suit" width="1400" height="934" loading="lazy" decoding="async"><figcaption>Live cohort calls with Dr. Audra</figcaption></figure>
+          <figure><img src="assets/img/dr-audra-verrier-community.jpg" alt="Dr. Audra Verrier making a heart shape with her hands" width="934" height="1400" loading="lazy" decoding="async" style="object-position:50% 30%"><figcaption>A warm, inclusive community</figcaption></figure>
+          <figure><img src="assets/img/dr-audra-verrier-reflection.jpg" alt="Dr. Audra Verrier sitting on a wooden floor in a patterned dress" width="1400" height="934" loading="lazy" decoding="async" style="object-position:70% 40%"><figcaption>Reflection &amp; planning</figcaption></figure>
+          <figure><img src="assets/img/dr-audra-verrier-portrait.jpg" alt="Dr. Audra Verrier in a navy blazer against a dark backdrop" width="934" height="1400" loading="lazy" decoding="async" style="object-position:50% 22%"><figcaption>Private coaching</figcaption></figure>
+          <figure><img src="assets/img/dr-audra-verrier-headshot.jpg" alt="Dr. Audra Verrier smiling, seated against a white backdrop" width="934" height="1400" loading="lazy" decoding="async" style="object-position:50% 20%"><figcaption>Your next chapter</figcaption></figure>
         </div>
 
         <div class="who">
@@ -291,23 +289,24 @@
 
             <fieldset class="form" style="margin-top:18px">
               <legend class="eyebrow" style="margin-bottom:4px">4 · How we met</legend>
-              <div class="field-row">
-                <div class="field">
-                  <label for="a-heard">Where did we meet?</label>
-                  <select id="a-heard" name="heard_from">
-                    <option value="">Choose one</option>
-                    <option>LinkedIn</option>
-                    <option>Instagram</option>
-                    <option>Facebook</option>
-                    <option>Substack</option>
-                    <option>WhatsApp</option>
-                    <option>Land of the Good</option>
-                    <option>BNI</option>
-                    <option>A friend referred me</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-                <div class="field"><label for="a-ref">Who can I thank for the referral?</label><input id="a-ref" name="referred_by" placeholder="Their name"></div>
+              <div class="field">
+                <label for="a-heard">Where did we meet?</label>
+                <select id="a-heard" name="heard_from" data-referral-select>
+                  <option value="">Choose one</option>
+                  <option>LinkedIn</option>
+                  <option>Instagram</option>
+                  <option>Facebook</option>
+                  <option>Substack</option>
+                  <option>WhatsApp</option>
+                  <option>Land of the Good</option>
+                  <option>BNI</option>
+                  <option>A friend referred me</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field" data-referral-field hidden>
+                <label for="a-ref">Who can I thank for the referral?</label>
+                <input id="a-ref" name="referred_by" type="text" autocomplete="off" placeholder="Their first and last name">
               </div>
               <label class="check"><input type="checkbox" name="sms_consent" value="yes"> Yes, Dr. Audra and her team may text me at this number about my inquiry. Msg &amp; data rates may apply. Reply STOP to opt out.</label>
             </fieldset>

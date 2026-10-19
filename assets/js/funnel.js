@@ -110,6 +110,25 @@ window.FUNNEL_CONFIG = {
     document.querySelectorAll("[data-first-name]").forEach(function (el) { el.textContent = firstName; });
   }
 
+  /* ---------- Referral name: ask "who can I thank?" for BNI and friend referrals ---------- */
+  var REFERRAL_SOURCES = /^(BNI|A friend referred me)$/;
+  document.querySelectorAll("select[data-referral-select]").forEach(function (sel) {
+    var field = sel.form && sel.form.querySelector("[data-referral-field]");
+    if (!field) return;
+    var input = field.querySelector("input");
+    function sync() {
+      var show = REFERRAL_SOURCES.test(sel.value);
+      field.hidden = !show;
+      input.required = show;
+      if (!show) input.value = "";
+    }
+    sel.addEventListener("change", function () {
+      sync();
+      if (!field.hidden) input.focus();
+    });
+    sync();
+  });
+
   /* ---------- Forms ---------- */
   document.querySelectorAll("form[data-funnel-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
@@ -128,8 +147,10 @@ window.FUNNEL_CONFIG = {
       var data = new FormData(form);
       data.delete("company_website");
       Object.keys(attribution).forEach(function (k) { data.append(k, attribution[k]); });
-      data.append("tags", [kind === "lead" ? "lead: next chapter guide" : "lead: application",
-                           sourceTag(data.get("heard_from"))].join(","));
+      var tags = [kind === "lead" ? "lead: next chapter guide" : "lead: application", sourceTag(data.get("heard_from"))];
+      var referrer = String(data.get("referred_by") || "").trim();
+      if (referrer) tags.push("referral: " + referrer);
+      data.append("tags", tags.join(","));
       data.append("page", location.pathname);
 
       var fn = data.get("first_name");
