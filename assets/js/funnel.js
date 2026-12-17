@@ -173,6 +173,38 @@ window.FUNNEL_CONFIG = {
     });
   });
 
+  /* ---------- Logo carousel: clone the set so the loop is seamless ---------- */
+  document.querySelectorAll(".logo-track").forEach(function (track) {
+    var lists = track.querySelectorAll(".logo-list");
+    if (lists.length === 2 && !lists[1].children.length) {
+      lists[1].innerHTML = lists[0].innerHTML;
+      lists[1].querySelectorAll("img").forEach(function (img) { img.alt = ""; });
+    }
+  });
+
+  /* ---------- Review carousel ---------- */
+  document.querySelectorAll("[data-carousel]").forEach(function (box) {
+    var track = box.querySelector(".reviews-track");
+    var prev = box.querySelector("[data-carousel-prev]");
+    var next = box.querySelector("[data-carousel-next]");
+    if (!track || !prev || !next) return;
+    function step() {
+      var card = track.firstElementChild;
+      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      if (max <= 0) { box.setAttribute("data-static", ""); } else { box.removeAttribute("data-static"); }
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    }
+    prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+    next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+    track.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
   /* ---------- Gentle reveal on scroll ---------- */
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

@@ -273,6 +273,40 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .featured li { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink-soft); white-space: nowrap; }
 .featured li:not(:last-child)::after { content: "·"; margin-left: 28px; color: var(--clay); }
 
+/* Scrolling logo carousel */
+.logo-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.logo-track { display: flex; width: max-content; animation: logo-scroll 45s linear infinite; }
+.logo-marquee:hover .logo-track, .logo-marquee:focus-within .logo-track { animation-play-state: paused; }
+.featured .logo-list { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; }
+.featured .logo-list li { padding: 0 clamp(24px, 3.5vw, 44px); display: flex; align-items: center; }
+.featured .logo-list li::after { display: none; }
+.logo-list img {
+  height: 44px; width: auto; max-width: 170px; object-fit: contain;
+  filter: grayscale(1); opacity: .62; transition: filter .25s ease, opacity .25s ease;
+}
+.logo-list li:hover img { filter: none; opacity: 1; }
+.logo-list .logo--tall img { height: 70px; }
+.logo-list .logo--small img { height: 34px; }
+@keyframes logo-scroll { to { transform: translateX(-50%); } }
+
+/* Credentials (about) */
+.credentials { list-style: none; margin: 22px 0 6px; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.credentials li { position: relative; padding-left: 22px; font-size: .95rem; color: var(--ink-soft); }
+.credentials li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--clay); opacity: .8; }
+.credentials strong { color: var(--ink); font-weight: 600; }
+
+/* Book quotes (on plum sections) */
+.book-quote { margin: 44px 0 0; padding-left: 22px; border-left: 2px solid #f0b38f; }
+.book-quote blockquote { margin: 0; }
+.book-quote p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.1rem, 1.9vw, 1.3rem); line-height: 1.45; color: #f4e9e1; margin: 0; }
+.book-quote figcaption { margin-top: 10px; font-size: .85rem; letter-spacing: .04em; color: #dccbc0; }
+.book-quote cite { font-style: italic; }
+.cta-band .book-quote { max-width: 620px; margin: 28px auto 0; text-align: left; }
+
 /* ---------- Testimonials ---------- */
 .quote {
   background: var(--white); border-radius: var(--radius); padding: clamp(28px, 4vw, 40px);
@@ -289,6 +323,33 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 }
 .quote cite { font-style: normal; font-weight: 600; display: block; }
 .quote .role { font-size: .86rem; color: var(--ink-mute); }
+img.avatar { object-fit: cover; padding: 0; }
+
+/* Review carousel */
+.reviews { margin-top: 44px; }
+.reviews-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2); gap: 24px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 4px 4px 20px; margin: -4px -4px 0; scrollbar-width: none;
+}
+.reviews-track::-webkit-scrollbar { display: none; }
+.reviews-track:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; border-radius: var(--radius); }
+.reviews-track .quote { scroll-snap-align: start; }
+.quote .stars { color: var(--gold); letter-spacing: 3px; font-size: 1rem; margin: 6px 0 10px; }
+.reviews-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.google-link { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: .92rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.google-link:hover { border-color: var(--clay); color: var(--clay-deep); }
+.google-link svg { width: 18px; height: 18px; flex: none; }
+.reviews-buttons { display: flex; gap: 10px; }
+.round-btn {
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--white);
+  color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .15s ease, color .15s ease, opacity .15s ease;
+}
+.round-btn svg { width: 20px; height: 20px; }
+.round-btn:hover:not(:disabled) { background: var(--plum); color: #fff; border-color: var(--plum); }
+.round-btn:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+.round-btn:disabled { opacity: .35; cursor: default; }
+.reviews[data-static] .reviews-buttons { display: none; }
 
 /* ---------- FAQ ---------- */
 .faq { margin-top: 36px; border-top: 1px solid var(--line); }
@@ -424,6 +485,11 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .logo-track { animation: none; width: auto; }
+  .logo-track .logo-list[aria-hidden] { display: none; }
+  .featured .logo-list { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 20px; }
+  .logo-marquee { -webkit-mask-image: none; mask-image: none; }
+  .reviews-track { scroll-behavior: auto; }
   .btn, .btn svg { transition: none; }
 }
 
@@ -446,6 +512,10 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .featured li:not(:last-child)::after { display: none; }
   .featured ul { gap: 8px 18px; }
   .featured li { font-size: .95rem; white-space: normal; text-align: center; }
+  .logo-list img { height: 34px; max-width: 130px; }
+  .logo-list .logo--tall img { height: 54px; }
+  .logo-list .logo--small img { height: 26px; }
+  .reviews-track { grid-auto-columns: 88%; gap: 16px; }
   .btn { padding: 16px 22px; }
   .gallery { grid-template-rows: 180px 130px 130px; gap: 10px; }
 }
@@ -460,3 +530,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .letter--photo { grid-template-columns: 1fr; gap: 24px; }
   .letter-photo { max-width: 200px; }
 }
+
+/* Empty photo slot for reviews still waiting on a photo */
+.quote .avatar--placeholder { background: var(--paper-2); color: var(--ink-mute); border: 1.5px dashed var(--paper-3); overflow: hidden; }
+.quote .avatar--placeholder svg { width: 30px; height: 30px; margin-top: 8px; opacity: .55; }
